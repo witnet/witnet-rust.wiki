@@ -1,0 +1,1 @@
+This is the Wiki for Witnet Wallet.
