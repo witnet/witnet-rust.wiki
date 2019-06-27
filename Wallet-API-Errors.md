@@ -53,7 +53,7 @@ It means things went south and something we cannot handle happened, say: databas
 
 ### 2. Node error
 
-It is similar to the `Internal error` above, but in the context of talking to a node, say: the node is not reachable, or a request to the node could not be sent, or errored, etc.
+It is similar to the `Internal error` above, but in the context of talking to a node, say: the node is not reachable, or a request to the node could not be sent, etc.
 
 ```json
 {
