@@ -3,3 +3,4 @@
   * [API Endpoints](https://github.com/witnet/witnet-rust/wiki/Wallet-API-Endpoints)
     * [Create Mnemonics](https://github.com/witnet/witnet-rust/wiki/Create-Mnemonics)
     * [Create Wallet](https://github.com/witnet/witnet-rust/wiki/Create-Wallet)
+    * [Run RAD Request](https://github.com/witnet/witnet-rust/wiki/Run-Rad-Request)
