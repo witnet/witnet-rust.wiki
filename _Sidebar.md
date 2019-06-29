@@ -1,4 +1,5 @@
 * [Wallet](https://github.com/witnet/witnet-rust/wiki/Wallet)
+  * [Configuration](https://github.com/witnet/witnet-rust/wiki/Wallet-Configuration)
   * [API Errors](https://github.com/witnet/witnet-rust/wiki/Wallet-API-Errors)
   * [API Endpoints](https://github.com/witnet/witnet-rust/wiki/Wallet-API-Endpoints)
     * [Create Mnemonics](https://github.com/witnet/witnet-rust/wiki/Create-Mnemonics)
