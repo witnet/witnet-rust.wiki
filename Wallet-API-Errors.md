@@ -31,7 +31,17 @@ Ideally this schema could be automatically generated, but we haven't found yet a
 
 ## Additional errors
 
-The API might respond with these additional errors:
+The API might respond with these additional errors.
+
+Apart from the standard errors:
+
+| code | message          | meaning                                                         |
+|------|------------------|-----------------------------------------------------------------|
+| 400  | Validation Error | The request is formed correctly but some fields are not valid.  |
+| 401  | Unauthorized     | You need to authenticate, that is, you need a session id.       |
+| 402  | Forbidden        | You have a session id but it cannot operate the given wallet.   |
+| 500  | Internal Error   | There was an unexpected error. This is probably a software bug. |
+| 510  | Node Error       | Internal error in the context of talking to the node.           |
 
 ### 1. Internal error
 
