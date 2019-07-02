@@ -7,4 +7,4 @@
     * [Run RAD Request](https://github.com/witnet/witnet-rust/wiki/Run-Rad-Request)
     * [Unlock Wallet](https://github.com/witnet/witnet-rust/wiki/Unlock-Wallet)
     * [Lock Wallet](https://github.com/witnet/witnet-rust/wiki/Lock-Wallet)
-    * [Close Session](https://github.com/witnet/witnet-rust/wiki/Close Session)
+    * [Close Session](https://github.com/witnet/witnet-rust/wiki/Close-Session)
