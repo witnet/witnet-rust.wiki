@@ -1,3 +1,4 @@
+* [Build in Ubuntu](https://github.com/witnet/witnet-rust/wiki/Build-in-Ubuntu)
 * [Wallet](https://github.com/witnet/witnet-rust/wiki/Wallet)
   * [Configuration](https://github.com/witnet/witnet-rust/wiki/Wallet-Configuration)
   * [API Errors](https://github.com/witnet/witnet-rust/wiki/Wallet-API-Errors)
