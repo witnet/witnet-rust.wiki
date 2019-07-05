@@ -37,7 +37,7 @@ Where:
 ```json
 {
   "id": "1",
-  "result": null
+  "result": null,
   "jsonrpc": "2.0"
 }
 ```
