@@ -34,7 +34,10 @@ Where:
 ```json
 {
   "id": "1",
-  "result": null,
+  "result": "<subscription id>",
   "jsonrpc": "2.0"
 }
 ```
+
+Where:
+- `<subscription id>`: Subscription id that you can use to unsubscribe from notifications. See [`unsubscribeNotifications`](https://github.com/witnet/witnet-rust/wiki/Unsubscribe-Notifications)
