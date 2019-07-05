@@ -7,7 +7,7 @@ The JsonRPC method `lockWallet` is used to *lock* the wallet with the specified 
 ```json
 {
   "walletId": "<wallet id>",
-  "sessionId": "<session id>",
+  "sessionId": "<session id>"
 }
 ```
 
@@ -37,7 +37,7 @@ Where:
 ```json
 {
   "id": "1",
-  "result": null,
+  "result": null
   "jsonrpc": "2.0"
 }
 ```
