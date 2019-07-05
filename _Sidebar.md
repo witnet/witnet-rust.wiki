@@ -10,3 +10,4 @@
     * [Lock Wallet](https://github.com/witnet/witnet-rust/wiki/Lock-Wallet)
     * [Close Session](https://github.com/witnet/witnet-rust/wiki/Close-Session)
     * [Subscribe Notifications](https://github.com/witnet/witnet-rust/wiki/Subscribe-Notifications)
+    * [Unsubscribe Notifications](https://github.com/witnet/witnet-rust/wiki/Unsubscribe-Notifications)
