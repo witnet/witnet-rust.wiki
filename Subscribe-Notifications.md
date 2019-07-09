@@ -34,10 +34,10 @@ Where:
 ```json
 {
   "id": "1",
-  "result": "<subscription id>",
+  "result": "9fa1d779afea88a29768dd05647e37b2f64fc103c1081b0ee9e62fb283f5cd02",
   "jsonrpc": "2.0"
 }
 ```
 
 Where:
-- `<subscription id>`: Subscription id that you can use to unsubscribe from notifications. See [`unsubscribeNotifications`](https://github.com/witnet/witnet-rust/wiki/Unsubscribe-Notifications)
+- `result`: Subscription id that you can use to unsubscribe from notifications. See [`unsubscribeNotifications`](https://github.com/witnet/witnet-rust/wiki/Unsubscribe-Notifications)
