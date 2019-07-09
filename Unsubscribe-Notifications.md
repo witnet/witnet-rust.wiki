@@ -20,7 +20,7 @@ Where:
 {
   "params": [1],
   "method": "unsubscribeNotifications",
-  "id": "1",
+  "id": "c3f1a347a4b0bfac9ed4ac1a8b93bce1ae13606be427b81dafad05716b30a9c4",
   "jsonrpc": "2.0"
 }
 ```
