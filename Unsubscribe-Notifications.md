@@ -18,9 +18,9 @@ Where:
 
 ```json
 {
-  "params": [1],
+  "params": ["c3f1a347a4b0bfac9ed4ac1a8b93bce1ae13606be427b81dafad05716b30a9c4"],
   "method": "unsubscribeNotifications",
-  "id": "c3f1a347a4b0bfac9ed4ac1a8b93bce1ae13606be427b81dafad05716b30a9c4",
+  "id": "1",
   "jsonrpc": "2.0"
 }
 ```
