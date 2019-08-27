@@ -1,6 +1,6 @@
 Here I will explain how the code for the Wallet is organized, and why it is architected the way it is.
 
-## Architecture
+## System Architecture
 
 The Wallet uses the [actix (not actix-web)](https://actix.rs/) framework in order to benefit from [asynchronous, non-blocking I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) which achieves better performance in applications that are [I/O bound](https://en.wikipedia.org/wiki/I/O_bound) such as this.
 
@@ -57,3 +57,47 @@ In reality, there are more threads involved though, running the application in m
 ```
 
 You can see there are threads for [Rocksdb](https://rocksdb.org/), the database used by the application, for the [event loop](https://en.wikipedia.org/wiki/Event_loop) dispatching and parking the asynchrounous tasks and application threads, eight of which are the worker threads showed above (the application starts a thread per each logical cpu core by default).
+
+## Application Architecture
+
+The application architecture is formed by several components:
+
+1. A Websockets server exposing a JSON-Rpc API.
+2. The `Application` actor which is the one handling the API requests. This actor also maintains the state of the application: the active sessions, the opened wallets, the active subscriptions, and so on.
+3. The `Worker` actor is in charge of performing the blocking tasks: running RAD requests, reading/writing to the database through the repository layer (see below), and so on.
+
+``` text
+
+    +--------------+     +-------------+     +----------------+
+    |              |----->             |----->                |
+    |  WS server   |     |  App actor  |     |  Worker actor  |
+    |              <-----|             <-----|                |
+    +--------------+     +-------------+     +----------------+
+                                                      |
+                                                      |
+                                                      |
+                                            +---------V--------------+
+                                            |                        |--+
+                                            |    Repository Layer    |  |
+                                            |                        |  |--+
+                                            +------------------------+  |  |
+                                              |  Database Abstraction   |  |
+                                              +-------------------------+  |
+                                                |       RocksDB            |
+                                                +--------------------------+
+```
+
+### Repository layer
+
+In order to decouple our choice of the database from the application, and to be able to test the data access layer using only unit tests, there is a layer between the application and Rocksdb that is inspired by the [Repository](https://www.youtube.com/watch?v=rtXpYpZdOzM) pattern.
+
+This code is in `src/repository` and so far only made up from two structs:
+
+1. `Wallets`: which exposes methods to interact with all the wallets
+2. `Wallet`: which exposes methods to interact with one wallet in particular
+
+These structs are parameterized in a type param bounded by `:Database`, so any database alike type can be used with them.
+
+### Database abstraction
+
+The `Database` trait in our case serves for segregating reads and writes to the database into ones that are encrypted, and ones that are not. For example, `Wallets` repository uses the `db::PlainDb` to read and write public information for all the wallets (names, captions, and ids) since those are not secret, on the other hand, `Wallet` repository uses the `db::EncryptedDb` to read and write wallet information in order to keep it secret.
