@@ -32,7 +32,7 @@ Where:
   "params": {
     "seedData": "exotic demand way fatigue skull poverty happy divide scrub seed jeans novel",
     "seedSource": "mnemonics",
-    "password": "12345678",
+    "password": "12345678"
   },
   "method": "createWallet",
   "jsonrpc": "2.0"
