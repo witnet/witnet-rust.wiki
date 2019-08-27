@@ -2,7 +2,7 @@ Here I will explain how the code for the Wallet is organized, and why it is arch
 
 ## Architecture
 
-The Wallet uses the [actix (not actix-web)](https://actix.rs/) actors framework in order to benefit from [asynchronous, non-blocking I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) which achieves better performance in applications that are [I/O bound](https://en.wikipedia.org/wiki/I/O_bound) such as this.
+The Wallet uses the [actix (not actix-web)](https://actix.rs/) framework in order to benefit from [asynchronous, non-blocking I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) which achieves better performance in applications that are [I/O bound](https://en.wikipedia.org/wiki/I/O_bound) such as this.
 
 Is important to note that an async application is either complete async, or it isn't. Since a lot of libraries used by this application are not async themselves, we use the [SyncArbiter](https://docs.rs/actix/0.8.3/actix/sync/struct.SyncArbiter.html) mechanism provided by Actix to confine the use of those libraries to another thread that won't block the main-asynchronous thread of the Wallet.
 
