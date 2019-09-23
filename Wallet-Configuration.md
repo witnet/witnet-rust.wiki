@@ -55,9 +55,13 @@ The length of the [salt](https://en.wikipedia.org/wiki/Salt_(cryptography)) to u
 
 *Default:* `[]`
 
+Password used to protect the Mnemonics used to derive the seeds of the generated HD-Wallets. See [BIP 39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki)
+
 ### `master_key_salt = [<bytes>]`
 
 *Default:* `[66, 105, 116, 99, 111, 105, 110, 32, 115, 101, 101, 100]`
+
+The salt used when generating the seed used for the generated HD-Wallets.
 
 ### `id_hash_iterations = <number>`
 
