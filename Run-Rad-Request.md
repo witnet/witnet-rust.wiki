@@ -1,6 +1,6 @@
 ## Description
 
-The JsonRPC method `runRadRequest` can be used to execute a [RAD request](https://docs.witnet.io/protocol/data-requests/overview/) in order to test it functionally before deploying it in the network.
+The JsonRPC method `runRadRequest` can be used to execute a [RAD request](https://docs.witnet.io/protocol/data-requests/overview/) in order to test it functionally before deploying it on the network.
 
 ## Request Params
 
@@ -12,15 +12,14 @@ The JsonRPC method `runRadRequest` can be used to execute a [RAD request](https:
           <retrieve object>, ...
       ],
       "aggregate": {
-        "script": <script>
+        "filters": [<filter object>, ...],
+        "reducer": <reducer>
       },
-      "consensus": {
-        "script": <script>
+      "tally": {
+        "filters": [<filter object>, ...],
+        "reducer": <reducer>
       },
-      "deliver": [
-          <deliver object>, ...
-      ],
-      "not_before": <epoch>
+      "time_lock": <epoch>
     }
   },
   "id": 1,
@@ -34,17 +33,17 @@ Where:
 - `<retrieve object>` is:
 ```json
 {
-  "script": <script>,
+  "kind": "<method>",
   "url": "<url>",
-  "kind": "<method>"
+  "script": <script>
 }
 ```
 
-- `<deliver object>` is:
+- `<filter object>` is:
 ```json
 {
-  "url": "<url>",
-  "kind": "<method>"
+  "op": "<filter operator>",
+  "args": "[<filter arguments>]"
 }
 ```
 
@@ -52,8 +51,8 @@ Where:
 - `<url>` is an url, e.g.: `https://api.coindesk.com/v1/bpi/currentprice.json`.
 - `<method>` is a supported retrieve method, e.g.: `HTTP-GET`
 - `<epoch>` is an integer indicating that the data request shouldn't run before that epoch, this parameter is ignored by the this API method.
-
-- `<length>`: Is an integer indicating how many words the mnemonic sentence should have. Must be one of these: `12`, `15`, `18`, `21` or `24`.
+- `<filter operator>` is an integer indicating the operator to be used for the filter operation.
+- `<filter arguments>` is an array of bytes representing the arguments used in the aforementioned filter operator.
 
 ## Example
 
@@ -63,77 +62,49 @@ Where:
 {
   "params": {
     "radRequest": {
-      "deliver": [
-        {
-          "url": "https://hooks.zapier.com/hooks/catch/3860543/l2awcd/",
-          "kind": "HTTP-GET"
+        "time_lock": 0,
+        "retrieve": [
+          {
+            "kind": "HTTP-GET",
+            "url": "https://csrng.net/csrng/csrng.php?min=0&max=100",
+            "script": [
+              131,
+              24,
+              118,
+              130,
+              24,
+              24,
+              0,
+              130,
+              24,
+              100,
+              102,
+              114,
+              97,
+              110,
+              100,
+              111,
+              109
+            ]
+          }
+        ],
+        "aggregate": {
+          "filters": [],
+          "reducer": 3
         },
-        {
-          "url": "https://hooks.zapier.com/hooks/catch/3860543/l1awcw/",
-          "kind": "HTTP-GET"
-        }
-      ],
-      "consensus": {
-        "script": [
-          145,
-          146,
-          102,
-          32
-        ]
-      },
-      "aggregate": {
-        "script": [
-          145,
-          146,
-          102,
-          32
-        ]
-      },
-      "retrieve": [
-        {
-          "script": [
-            152,
-            83,
-            204,
-            132,
-            146,
-            1,
-            163,
-            98,
-            112,
-            105,
-            204,
-            132,
-            146,
-            1,
-            163,
-            85,
-            83,
-            68,
-            204,
-            132,
-            146,
-            1,
-            170,
-            114,
-            97,
-            116,
-            101,
-            95,
-            102,
-            108,
-            111,
-            97,
-            116,
-            204,
-            130
+        "tally": {
+          "filters": [
+            {
+              "op": 5,
+              "args": [
+                249,
+                60,
+                0
+              ]
+            }
           ],
-          "url": "https://api.coindesk.com/v1/bpi/currentprice.json",
-          "kind": "HTTP-GET"
+          "reducer": 3
         }
-      ],
-      "not_before": 0
-    }
   },
   "id": 1,
   "method": "runRadRequest",
