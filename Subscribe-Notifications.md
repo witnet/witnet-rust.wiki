@@ -23,7 +23,7 @@ Where:
   "params": {
     "sessionId": "9fa1d779afea88a29768dd05647e37b2f64fc103c1081b0ee9e62fb283f5cd02"
   },
-  "method": "lockWallet",
+  "method": "subscribe_notifications",
   "id": "1",
   "jsonrpc": "2.0"
 }
