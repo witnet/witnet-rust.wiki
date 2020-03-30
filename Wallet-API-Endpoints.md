@@ -2,7 +2,7 @@ The wallet exposes a [Websockets](https://en.wikipedia.org/wiki/WebSocket) serve
 
 By default, the wallet server runs at `127.0.0.1:11212` so that's the address you need to use in order to connect to it.
 
-## API Methods
+## Wallet API Methods
 
 - [`create_mnemonics`](Create-Mnemonics)
 - [`create_wallet`](Create-Wallet)
