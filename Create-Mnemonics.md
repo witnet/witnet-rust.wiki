@@ -21,7 +21,7 @@ Where:
 ```json
 {
   "jsonrpc": "2.0",
-  "method": "createMnemonics",
+  "method": "create_mnemonics",
   "params": {
     "length": 12
   },
