@@ -5,7 +5,7 @@ By default, the wallet server runs at `127.0.0.1:11212` so that's the address yo
 ## API Methods
 
 - [`create_mnemonics`](Create-Mnemonics)
-- [`create_wallet]`(Create-Wallet)
+- [`create_wallet`](Create-Wallet)
 - [`unlock_wallet`](Unlock-Wallet)
 - [`run_rad_request`](Run-Rad-Request)
 - [`close_session`](Close-Session)
