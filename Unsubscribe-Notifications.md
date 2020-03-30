@@ -19,7 +19,7 @@ Where:
 ```json
 {
   "params": ["c3f1a347a4b0bfac9ed4ac1a8b93bce1ae13606be427b81dafad05716b30a9c4"],
-  "method": "unsubscribeNotifications",
+  "method": "unsubscribe_notifications",
   "id": "1",
   "jsonrpc": "2.0"
 }
