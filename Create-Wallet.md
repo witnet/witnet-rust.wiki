@@ -34,7 +34,7 @@ Where:
     "seedSource": "mnemonics",
     "password": "12345678"
   },
-  "method": "createWallet",
+  "method": "create_wallet",
   "jsonrpc": "2.0"
 }
 ```
