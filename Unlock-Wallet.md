@@ -24,7 +24,7 @@ Where:
 {
   "jsonrpc": "2.0",
   "id": "1",
-  "method": "unlockWallet",
+  "method": "unlock_wallet",
   "params": {
     "walletId": "389a3fa3a1feb8fd8cdc61748ac17dce0aeef39ff9634dec9c20ece69105c264",
     "password": "12345678"
