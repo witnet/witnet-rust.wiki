@@ -26,7 +26,7 @@ Where:
     "walletId": "81ccbf4548cfeba37cef93dc64e7f0d8fb410e3967bb40160a36aa362943c520",
     "sessionId": "9fa1d779afea88a29768dd05647e37b2f64fc103c1081b0ee9e62fb283f5cd02"
   },
-  "method": "lockWallet",
+  "method": "lock_wallet",
   "id": "1",
   "jsonrpc": "2.0"
 }
