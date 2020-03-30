@@ -107,7 +107,7 @@ Where:
         }
   },
   "id": 1,
-  "method": "runRadRequest",
+  "method": "run_rad_request",
   "jsonrpc": "2.0"
 }
 ```
